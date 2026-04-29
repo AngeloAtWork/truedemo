@@ -1,4 +1,19 @@
+import { useEffect, useState } from 'react';
+
 const Index = () => {
+  const [ipAddress, setIpAddress] = useState<string>('Loading...');
+
+  useEffect(() => {
+    fetch('/api/my/v1/get-my-ip')
+      .then((res) => res.json())
+      .then((data) => {
+        setIpAddress(data.ip || data.error || 'Unknown');
+      })
+      .catch(() => {
+        setIpAddress('Error loading IP');
+      });
+  }, []);
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-background via-background to-muted">
       <div className="w-full max-w-md px-6">
@@ -12,22 +27,15 @@ const Index = () => {
             />
           </div>
 
-          {/* Welcome Card */}
+          {/* IP Address Card */}
           <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150">
             <div className="rounded-2xl border bg-card p-8 shadow-elegant">
-              <h1 className="mb-2 text-2xl font-bold text-foreground">
-                Welcome
-              </h1>
-              <p className="mb-6 text-muted-foreground">
-                Try the following prompts to start
+              <h2 className="mb-2 text-lg font-semibold text-foreground">
+                Your IP Address
+              </h2>
+              <p className="text-2xl font-mono font-bold text-primary">
+                {ipAddress}
               </p>
-
-              <ul className="space-y-3 text-base text-foreground">
-                <li>✅ Change the home page in a Todo list</li>
-                <li>📒 Change the home page in an Address book</li>
-                <li>⏱️ Change the home page in a Pomodoro timer</li>
-                <li>🧮 Change the home page in an Unit converter</li>
-              </ul>
             </div>
           </div>
 
